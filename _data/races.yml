@@ -74,9 +74,9 @@
   start: "臺南市政府永華市政中心南島路"
   finish: "同起點"
   fee: 1000
-  # 2026主辦單位活動公告；原報名頁無法確認可用，未找到可確認的官方21.0975K路線圖。
+  # 2026主辦單位活動公告；路線圖使用提供的賽事路線圖，含21.0975K半程馬拉松組。
   website: "https://sports.tainan.gov.tw/html2/news?news_guid=5ab7c7555bb0d&nid=68c7c3ab0bf9f"
-  route: ""
+  route: "https://marathon.yeekuo.tw/assets/tainan-half-marathon-2026-route.jpg"
   tags: ["半馬"]
 
 - date: "2026-04-18"
