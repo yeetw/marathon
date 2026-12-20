@@ -5,96 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2026 臺南古都國際半程馬拉松｜賽事路線圖</title>
   <style>
-    body {
-      --bar: calc(54px + env(safe-area-inset-bottom, 0px));
-      --view: calc(100vh - var(--bar));
-      margin: 0;
-      padding-bottom: var(--bar);
-      background: #fdf7f1;
-    }
-    @supports (height: 100dvh) {
-      body { --view: calc(100dvh - var(--bar)); }
-    }
-    #map {
+    body { margin: 0; background: #fdf7f1; }
+    img {
       display: block;
       width: 100%;
-      min-height: var(--view);
-      margin: auto;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: zoom-in;
-    }
-    img:not([hidden]) { display: block; width: 100%; height: auto; }
-    #map.fit img:not([hidden]) { margin: auto; width: min(100%, calc(var(--view) * var(--ratio))); }
-    #map.zoom { width: 200%; cursor: zoom-out; }
-    nav {
-      position: fixed;
-      inset: auto 0 0;
-      height: 54px;
-      padding-bottom: env(safe-area-inset-bottom);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: white;
-    }
-    nav button, nav a {
-      padding: 0 12px;
-      border: 0;
-      border-radius: 22px;
-      color: #103750;
-      font: 600 14px/44px system-ui, sans-serif;
-      cursor: pointer;
-    }
-    nav button { background: #103750; color: white; }
-    @media (orientation: portrait) {
-      #map:not(.zoom) + nav #toggle { display: none; }
+      height: 100vh;
+      height: 100dvh;
+      object-fit: contain;
     }
   </style>
 </head>
 <body>
-  <button id="map" aria-label="放大路線圖">
-    <img style="--ratio: 1500 / 1136" src="assets/tainan-half-marathon-2026-21k.png" width="1500" height="1136"
-         alt="2026 臺南古都半馬 21.0975K 路線、補給站及海拔高度圖">
-    <img hidden style="--ratio: 1336 / 969" src="assets/tainan-half-marathon-2026-all.png" width="1336" height="969"
-         alt="2026 臺南古都半馬 21.0975K、10K、5K 路線與補給站">
-  </button>
-  <nav aria-label="路線圖工具">
-    <button id="course">各組總圖</button>
-    <button id="toggle">看全圖</button>
-    <a href="https://running.biji.co/index.php?q=competition&amp;act=info&amp;cid=12640" target="_blank" rel="noopener noreferrer">圖源 ↗</a>
-  </nav>
-  <script>
-    const map = document.querySelector('#map');
-    const [half, overview] = map.querySelectorAll('img');
-    let image = half;
-    const toggle = document.querySelector('#toggle');
-    const course = document.querySelector('#course');
-
-    function showMap(mode, x = 0.5, y = 0.5) {
-      map.className = mode;
-      map.setAttribute('aria-label', mode === 'zoom' ? '縮回滿寬' : '放大路線圖');
-      toggle.textContent = mode === 'fit' ? '滿寬顯示' : '看全圖';
-      const viewHeight = document.querySelector('nav').getBoundingClientRect().top;
-      window.scrollTo(image.offsetLeft + image.width * x - innerWidth / 2,
-                      image.offsetTop + image.height * y - viewHeight / 2);
-    }
-
-    map.onclick = event => {
-      const rect = image.getBoundingClientRect();
-      const x = event.detail ? (event.clientX - rect.left) / rect.width : 0.5;
-      const y = event.detail ? (event.clientY - rect.top) / rect.height : 0.5;
-      showMap(map.className === 'zoom' ? '' : 'zoom', x, y);
-    };
-    toggle.onclick = () => showMap(map.className === 'fit' ? '' : 'fit');
-    course.onclick = () => {
-      image.hidden = true;
-      image = image === half ? overview : half;
-      image.hidden = false;
-      course.textContent = image === half ? '各組總圖' : '半馬專圖';
-      showMap('', 0, 0);
-    };
-  </script>
+  <img src="assets/tainan-half-marathon-2026-21k.png" width="1500" height="1136"
+       alt="2026 臺南古都半馬 21.0975K 路線、補給站及海拔高度圖">
 </body>
 </html>
